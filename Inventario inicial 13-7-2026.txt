@@ -1,0 +1,79 @@
+-- BORRA DATOS DE LA BASE NO EJECUTAR SIN CONSULTAR
+-- TRUNCATE TABLE box;
+-- TRUNCATE TABLE branch;
+-- TRUNCATE TABLE category;
+-- TRUNCATE TABLE configuration;
+-- TRUNCATE TABLE operation;
+-- TRUNCATE TABLE operation_type;
+-- TRUNCATE TABLE person;
+-- TRUNCATE TABLE product;
+-- TRUNCATE TABLE sell;
+-- TRUNCATE TABLE user;
+
+
+-- INICIO DE INGRESO DE DATOS INICIALES A LA BASE 
+
+-- TODOS los PRODUCTOS - TABLA product
+
+INSERT INTO `product` (`id`, `image`, `barcode`, `name`, `description`, `inventary_min`, `price_in`, `price_out`, `unit`, `presentation`, `user_id`, `category_id`, `created_at`, `is_active`) VALUES
+(1, NULL, '001', 'B MARACUYA SAL', 'Bolo de maracuyá con sal ', 5, 0.2, 0.35, '30', 'Funda de plastico', 1, 1, '2026-07-12 21:03:31', 1),
+(2, NULL, '002', 'B GUANABANA', 'Bolo de guanababa ', 5, 0.2, 0.35, '15', 'Funda de plastico', 1, 1, '2026-07-12 21:03:31', 1),
+(3, NULL, '003', 'B MORA', 'Bolo de mora ', 5, 0.2, 0.35, '10', 'Funda de plastico', 1, 1, '2026-07-12 21:03:31', 1),
+(4, NULL, '004', 'B CHOCOLATE', 'Bolo de chocolate ', 5, 0.2, 0.35, '10', 'Funda de plastico', 1, 1, '2026-07-12 21:03:31', 1),
+(5, NULL, '005', 'B CHICLE', 'Bolo de chicle ', 5, 0.2, 0.35, '10', 'Funda de plastico', 1, 1, '2026-07-12 21:03:31', 1),
+(6, NULL, '006', 'B COCO', 'Bolo de coco ', 5, 0.2, 0.35, '10', 'Funda de plastico', 1, 1, '2026-07-12 21:03:31', 1),
+(7, NULL, '007', 'B TAMARINDO', 'Bolo de chocolate ', 5, 0.2, 0.35, '10', 'Funda de plastico', 1, 1, '2026-07-12 21:03:31', 1),
+(8, NULL, '008', 'B MARACUYA DULCE', 'Bolo de chocolate ', 5, 0.2, 0.35, '10', 'Funda de plastico', 1, 1, '2026-07-12 21:03:31', 1),
+(9, NULL, '009', 'H CHOCOLATE', 'Helados Helatitos Chocolate', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(10, NULL, '010', 'H MORA', 'Helados Helatitos MORA', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(11, NULL, '011', 'H COCO', 'Helados Helatitos COCO', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(12, NULL, '012', 'H CAFÉ', 'Helados Helatitos CAFÉ', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(13, NULL, '013', 'H OREO', 'Helados Helatitos OREO', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(14, NULL, '014', 'H VAINILLA', 'Helados Helatitos VAINILLA', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(15, NULL, '015', 'H MARACUYA', 'Helados Helatitos MARACUYA', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(16, NULL, '016', 'H CHICLE', 'Helados Helatitos CHICLE', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(17, NULL, '017', 'H RON PASAS', 'Helados Helatitos RON PASAS', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(18, NULL, '018', 'H SALSEDO TRADICIONAL', 'Helados Helatitos SALSEDO TRADICIONAL', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(19, NULL, '019', 'H COME Y BEBE', 'Helados Helatitos COME Y BEBE', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(20, NULL, '020', 'H CONO VAINILLA', 'Helados Helatitos CONO VAINILLA', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(21, NULL, '021', 'H CONO CHOCOLATE', 'Helados Helatitos CHOCOLATE', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(22, NULL, '022', 'H MORA QUESO', 'Helados Helatitos MORA QUESO', 5, 0.4, 1, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(23, NULL, '023', 'H PIÑA QUESO', 'Helados Helatitos PIÑA QUESO', 5, 0.4, 1, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(24, NULL, '024', 'H MICHELADA', 'Helados Helatitos MICHELADA', 5, 0.4, 1, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(25, NULL, '025', 'H CHICLE GALLETA', 'Helados Helatitos CHICLE GALLETA', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(26, NULL, '026', 'H TRICOLOR', 'Helados Helatitos TRICOLOR', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(27, NULL, '027', 'H TAXO', 'Helados Helatitos TAXO', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1),
+(28, NULL, '028', 'H GUANABANA', 'Helados Helatitos GUANABANA', 5, 0.4, 0.75, '2', '120g Helatitos Artesanales  ', 1, 2, '2026-07-12 23:02:48', 1);
+
+
+-- PEDIDO INICIAL ANTOJILANDA - TABLA  OPERATION
+INSERT INTO `operation` 
+(`id`, `product_id`, `q`, `operation_type_id`, `sell_id`, `created_at`,           `branch_id`) VALUES
+  (1,       1,        30,             1,           1,     '2026-07-03 08:32:23',       1),  --B MARACUYA SAL
+(2, 2, 15, 1, 1, '2026-07-12 22:07:45', 1), -- B GUANABANA
+(3, 3, 10, 1, 1, '2026-07-12 22:07:45', 1), -- B MORA
+(4, 4, 10, 1, 1, '2026-07-03 08:32:23', 1),-- B CHOCOLATE
+(5, 5, 10, 1, 1, '2026-07-03 08:32:23', 1),-- B CHICLE
+(6, 6, 10, 1, 1, '2026-07-03 08:32:23', 1),-- B COCO
+(7, 7, 10, 1, 1, '2026-07-03 08:32:23', 1),-- B TAMARINDO
+(8, 8, 10, 1, 1, '2026-07-03 08:32:23', 1),-- B MARACUYA DULCE
+(9, 9,  2 ,1,1,'2026-07-12 22:19:39',    1),-- H CHOCOLATE
+(10, 10,3,  1, 1, '2026-07-12 22:21:40', 1),-- H MORA
+(11, 11, 3, 1, 1, '2026-07-12 22:24:41', 1),-- H COOC
+(12, 12, 2, 1, 1, '2026-07-12 22:24:41', 1),-- H CAFÉ
+(13, 13, 5, 1, 1, '2026-07-12 22:24:41', 1),-- H OREO
+(14, 14, 0, 1, 1, '2026-07-12 22:24:41', 1),-- H VAINILLA
+(15, 15, 3, 1, 1, '2026-07-12 23:02:48', 1),-- H MARACUYA
+(16, 16, 2, 1, 1, '2026-07-12 23:02:48', 1),-- H CHICLE
+(17, 17, 1, 1, 1, '2026-07-12 23:02:48', 1),-- H RON PASAS
+(18, 18, 0, 1, 1, '2026-07-12 23:02:48', 1),-- SALCEDO TRADICIONAL
+(19, 19, 0, 1, 1, '2026-07-12 23:02:48', 1),-- H COME Y BEBE
+(20, 20, 0, 1, 1, '2026-07-12 23:02:48', 1),-- H CONO VAINILLA
+(21, 21, 0, 1, 1, '2026-07-12 23:02:48', 1),-- H CONO CHOCOLATE
+(22, 22, 8, 1, 1, '2026-07-12 23:02:48', 1),-- H MORA QUESO
+(23, 23, 8, 1, 1, '2026-07-12 23:02:48', 1),-- H PIÑA QUESO
+(24, 24, 7, 1, 1, '2026-07-12 23:02:48', 1),-- H MICHELADA
+(25, 25, 0, 1, 1, '2026-07-12 23:02:48', 1),-- H CHICLE GALLETA
+(26, 26, 2, 1, 1, '2026-07-12 23:02:48', 1),-- H TRICOLOR
+(27, 27, 2, 1, 1, '2026-07-12 23:02:48', 1)-- H TAXO
+(28, 28, 2, 1, 1, '2026-07-12 23:02:48', 1);-- GUANABANA

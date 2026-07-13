@@ -1,0 +1,799 @@
+-- phpMyAdmin SQL Dump
+-- version 4.9.0.1
+-- https://www.phpmyadmin.net/
+--
+-- Servidor: sql306.ezyro.com
+-- Tiempo de generación: 08-07-2026 a las 17:23:52
+-- Versión del servidor: 11.4.12-MariaDB
+-- Versión de PHP: 7.2.22
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET AUTOCOMMIT = 0;
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de datos: `ezyro_42217849_inventario`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `box`
+--
+
+CREATE TABLE `box` (
+  `id` int(11) NOT NULL,
+  `created_at` datetime DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `box`
+--
+
+INSERT INTO `box` (`id`, `created_at`) VALUES
+(1, '2026-06-23 07:43:38'),
+(2, '2026-06-29 17:28:03'),
+(3, '2026-07-03 10:18:09');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `branch`
+--
+
+CREATE TABLE `branch` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `phone` varchar(255) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` datetime DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `branch`
+--
+
+INSERT INTO `branch` (`id`, `name`, `address`, `phone`, `is_active`, `created_at`) VALUES
+(1, 'Sucursal Principal', 'Dirección Principal', '0999999999', 1, '2026-06-22 20:16:41'),
+(2, 'Sucursal 2', 'principal', 'numeroejemolo', 1, '2026-06-22 00:00:00');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `category`
+--
+
+CREATE TABLE `category` (
+  `id` int(11) NOT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `category`
+--
+
+INSERT INTO `category` (`id`, `image`, `name`, `description`, `created_at`) VALUES
+(1, NULL, 'LUBRICANTES', NULL, '2026-06-22 20:19:43'),
+(2, NULL, 'ELECTRICO', NULL, '2026-06-23 13:23:08'),
+(3, NULL, 'Manzanas Denteras y Posterioes', NULL, '2026-07-03 08:29:44'),
+(4, NULL, 'Puntas Externa y Interna', NULL, '2026-07-03 08:42:49'),
+(5, NULL, 'RODAMIENTO', NULL, '2026-07-03 09:40:23'),
+(6, NULL, 'BOMBAS DE AGUA', NULL, '2026-07-04 09:18:52'),
+(7, NULL, 'DISCOS DE FRENOS', NULL, '2026-07-04 09:25:38'),
+(8, NULL, 'TAMBORES DE FRENO', NULL, '2026-07-04 09:44:24'),
+(9, NULL, 'BANDAS', NULL, '2026-07-04 09:51:14'),
+(10, NULL, 'AMBIENTALES', NULL, '2026-07-04 11:55:04'),
+(11, NULL, 'DIRECCIONES', NULL, '2026-07-04 12:19:24'),
+(12, NULL, 'CARTER', NULL, '2026-07-06 06:38:52'),
+(13, NULL, 'EMPAQUES', NULL, '2026-07-06 06:53:43'),
+(14, NULL, 'BASES', NULL, '2026-07-06 06:58:56'),
+(15, NULL, 'RETENEDORES', NULL, '2026-07-06 07:31:42'),
+(16, NULL, 'MOTORES DE ARRANQUE', NULL, '2026-07-06 07:37:43'),
+(17, NULL, 'TERMOSTATO', NULL, '2026-07-06 07:58:23'),
+(18, NULL, 'BOBINAS', NULL, '2026-07-06 08:04:44'),
+(19, NULL, 'CAUCHOS', NULL, '2026-07-06 08:13:49'),
+(20, NULL, 'BUJES', NULL, '2026-07-06 08:17:46'),
+(21, NULL, 'ZAPATAS', NULL, '2026-07-06 08:48:56'),
+(22, NULL, 'PASTILLAS', NULL, '2026-07-06 09:07:23'),
+(23, NULL, 'HORQUILLA', NULL, '2026-07-06 09:29:05'),
+(24, NULL, 'MANGERAS', NULL, '2026-07-06 09:41:50'),
+(25, NULL, 'EMBRAGUES', NULL, '2026-07-06 11:05:16'),
+(26, NULL, 'AMORTIGUADORES', NULL, '2026-07-06 12:28:03'),
+(27, NULL, 'FILTROS', NULL, '2026-07-06 12:38:08'),
+(28, NULL, 'PEGAS', NULL, '2026-07-06 14:39:14');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `configuration`
+--
+
+CREATE TABLE `configuration` (
+  `id` int(11) NOT NULL,
+  `short` varchar(255) DEFAULT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `kind` int(11) DEFAULT NULL,
+  `val` varchar(255) DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `configuration`
+--
+
+INSERT INTO `configuration` (`id`, `short`, `name`, `kind`, `val`) VALUES
+(1, 'title', 'Jemaal', 2, 'Jemaal');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `operation`
+--
+
+CREATE TABLE `operation` (
+  `id` int(11) NOT NULL,
+  `product_id` int(11) DEFAULT NULL,
+  `q` float DEFAULT NULL,
+  `operation_type_id` int(11) DEFAULT NULL,
+  `sell_id` int(11) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `branch_id` int(11) DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `operation`
+--
+
+INSERT INTO `operation` (`id`, `product_id`, `q`, `operation_type_id`, `sell_id`, `created_at`, `branch_id`) VALUES
+(38, 3, 6, 1, NULL, '2026-07-03 08:32:23', 2),
+(65, 21, 6, 1, NULL, '2026-07-04 09:24:26', 2),
+(64, 20, 1, 1, NULL, '2026-07-04 09:17:26', 2),
+(63, 19, 4, 1, NULL, '2026-07-04 09:13:43', 2),
+(66, 22, 6, 1, NULL, '2026-07-04 09:30:35', 2),
+(69, 25, 4, 1, NULL, '2026-07-04 09:43:50', 2),
+(68, 24, 6, 1, NULL, '2026-07-04 09:36:14', 2),
+(46, 11, 4, 1, NULL, '2026-07-03 09:36:14', 2),
+(70, 26, 6, 1, NULL, '2026-07-04 09:45:53', 2),
+(71, 27, 6, 1, NULL, '2026-07-04 09:48:24', 2),
+(72, 28, 4, 1, NULL, '2026-07-04 09:50:33', 2),
+(39, 4, 4, 1, NULL, '2026-07-03 08:36:13', 2),
+(40, 5, 6, 1, NULL, '2026-07-03 08:38:29', 2),
+(73, 29, 6, 1, NULL, '2026-07-04 09:53:45', 2),
+(74, 30, 6, 1, NULL, '2026-07-04 09:55:55', 2),
+(41, 6, 3, 1, NULL, '2026-07-03 08:40:46', 2),
+(42, 7, 6, 1, NULL, '2026-07-03 08:42:20', 2),
+(75, 31, 10, 1, NULL, '2026-07-04 09:58:45', 2),
+(76, 32, 6, 1, NULL, '2026-07-04 10:02:01', 2),
+(77, 33, 7, 1, NULL, '2026-07-04 10:03:57', 2),
+(43, 8, 6, 1, NULL, '2026-07-03 08:44:50', 2),
+(44, 9, 6, 1, NULL, '2026-07-03 08:53:05', 2),
+(78, 34, 4, 1, NULL, '2026-07-04 10:10:58', 2),
+(45, 10, 6, 1, NULL, '2026-07-03 09:33:29', 2),
+(47, 12, 4, 1, NULL, '2026-07-03 09:38:23', 2),
+(48, 13, 10, 1, NULL, '2026-07-03 09:42:44', 2),
+(49, 15, 6, 1, NULL, '2026-07-03 09:48:40', 2),
+(50, 16, 10, 1, NULL, '2026-07-03 09:50:23', 2),
+(79, 35, 6, 1, NULL, '2026-07-04 10:44:36', 2),
+(51, 17, 6, 1, NULL, '2026-07-03 09:51:51', 2),
+(52, 18, 4, 1, NULL, '2026-07-03 09:54:39', 2),
+(80, 36, 4, 1, NULL, '2026-07-04 11:21:59', 2),
+(81, 37, 32, 1, NULL, '2026-07-04 11:24:55', 2),
+(67, 23, 6, 1, NULL, '2026-07-04 09:32:51', 2),
+(82, 38, 12, 1, NULL, '2026-07-04 11:27:23', 2),
+(83, 39, 20, 1, NULL, '2026-07-04 11:29:36', 2),
+(84, 40, 12, 1, NULL, '2026-07-04 11:39:11', 2),
+(85, 41, 6, 1, NULL, '2026-07-04 11:41:19', 2),
+(86, 42, 6, 1, NULL, '2026-07-04 11:43:25', 2),
+(87, 43, 6, 1, NULL, '2026-07-04 11:44:55', 2),
+(88, 44, 10, 1, NULL, '2026-07-04 11:51:36', 2),
+(89, 45, 12, 1, NULL, '2026-07-04 11:54:09', 2),
+(90, 46, 8, 1, NULL, '2026-07-04 11:56:56', 2),
+(91, 47, 4, 1, NULL, '2026-07-04 11:59:27', 2),
+(92, 48, 72, 1, NULL, '2026-07-04 12:02:05', 2),
+(93, 49, 50, 1, NULL, '2026-07-04 12:03:55', 2),
+(94, 50, 6, 1, NULL, '2026-07-04 12:07:13', 2),
+(95, 51, 6, 1, NULL, '2026-07-04 12:09:22', 2),
+(103, 58, 1, 1, NULL, '2026-07-06 06:40:35', 2),
+(97, 53, 12, 1, NULL, '2026-07-04 12:12:37', 2),
+(101, 57, 2, 1, NULL, '2026-07-04 12:29:47', 2),
+(100, 56, 1, 1, NULL, '2026-07-04 12:28:21', 2),
+(104, 59, 3, 1, NULL, '2026-07-06 06:55:10', 2),
+(105, 60, 2, 1, NULL, '2026-07-06 07:00:53', 2),
+(106, 61, 7, 1, NULL, '2026-07-06 07:15:18', 2),
+(107, 62, 8, 1, NULL, '2026-07-06 07:20:20', 2),
+(108, 63, 10, 1, NULL, '2026-07-06 07:24:50', 2),
+(109, 64, 10, 1, NULL, '2026-07-06 07:28:13', 2),
+(110, 65, 20, 1, NULL, '2026-07-06 07:35:23', 2),
+(111, 66, 1, 1, NULL, '2026-07-06 07:41:14', 2),
+(112, 67, 4, 1, NULL, '2026-07-06 07:44:11', 2),
+(113, 68, 4, 1, NULL, '2026-07-06 07:48:13', 2),
+(114, 69, 2, 1, NULL, '2026-07-06 07:53:19', 2),
+(115, 70, 4, 1, NULL, '2026-07-06 07:56:29', 2),
+(116, 71, 10, 1, NULL, '2026-07-06 08:00:55', 2),
+(117, 72, 3, 1, NULL, '2026-07-06 08:07:39', 2),
+(118, 73, 20, 1, NULL, '2026-07-06 08:15:28', 2),
+(119, 74, 40, 1, NULL, '2026-07-06 08:27:01', 2),
+(120, 75, 10, 1, NULL, '2026-07-06 08:33:10', 2),
+(121, 76, 20, 1, NULL, '2026-07-06 08:36:55', 2),
+(122, 78, 9, 1, NULL, '2026-07-06 08:46:06', 2),
+(123, 79, 10, 1, NULL, '2026-07-06 08:51:19', 2),
+(124, 80, 6, 1, NULL, '2026-07-06 08:56:42', 2),
+(125, 81, 2, 1, NULL, '2026-07-06 09:00:46', 2),
+(126, 82, 5, 1, NULL, '2026-07-06 09:05:16', 2),
+(127, 83, 12, 1, NULL, '2026-07-06 09:09:50', 2),
+(128, 84, 10, 1, NULL, '2026-07-06 09:17:25', 2),
+(129, 85, 10, 1, NULL, '2026-07-06 09:27:08', 2),
+(130, 86, 9, 1, NULL, '2026-07-06 09:30:41', 2),
+(131, 87, 10, 1, NULL, '2026-07-06 09:44:58', 2),
+(132, 88, 9, 1, NULL, '2026-07-06 09:49:48', 2),
+(133, 89, 20, 1, NULL, '2026-07-06 09:53:29', 2),
+(134, 90, 5, 1, NULL, '2026-07-06 09:57:36', 2),
+(135, 91, 4, 1, NULL, '2026-07-06 10:01:47', 2),
+(136, 92, 9, 1, NULL, '2026-07-06 10:05:19', 2),
+(137, 93, 10, 1, NULL, '2026-07-06 10:08:10', 2),
+(138, 94, 20, 1, NULL, '2026-07-06 10:11:55', 2),
+(139, 95, 2, 1, NULL, '2026-07-06 10:15:10', 2),
+(140, 96, 3, 1, NULL, '2026-07-06 10:20:59', 2),
+(141, 97, 4, 1, NULL, '2026-07-06 10:25:11', 2),
+(142, 98, 10, 1, NULL, '2026-07-06 10:31:30', 2),
+(143, 99, 4, 1, NULL, '2026-07-06 10:35:57', 2),
+(144, 100, 6, 1, NULL, '2026-07-06 10:39:10', 2),
+(145, 101, 12, 1, NULL, '2026-07-06 10:43:26', 2),
+(146, 102, 12, 1, NULL, '2026-07-06 10:46:41', 2),
+(147, 103, 10, 1, NULL, '2026-07-06 10:51:40', 2),
+(148, 104, 6, 1, NULL, '2026-07-06 10:55:49', 2),
+(149, 105, 12, 1, NULL, '2026-07-06 10:58:42', 2),
+(150, 106, 6, 1, NULL, '2026-07-06 11:03:09', 2),
+(151, 107, 3, 1, NULL, '2026-07-06 11:06:49', 2),
+(152, 108, 4, 1, NULL, '2026-07-06 11:09:57', 2),
+(153, 109, 2, 1, NULL, '2026-07-06 11:49:28', 2),
+(154, 110, 3, 1, NULL, '2026-07-06 11:52:44', 2),
+(155, 111, 2, 1, NULL, '2026-07-06 11:56:11', 2),
+(156, 112, 3, 1, NULL, '2026-07-06 11:59:01', 2),
+(157, 113, 10, 1, NULL, '2026-07-06 12:01:55', 2),
+(158, 114, 10, 1, NULL, '2026-07-06 12:04:50', 2),
+(159, 115, 10, 1, NULL, '2026-07-06 12:07:36', 2),
+(160, 116, 10, 1, NULL, '2026-07-06 12:14:21', 2),
+(161, 117, 6, 1, NULL, '2026-07-06 12:24:18', 2),
+(162, 118, 5, 1, NULL, '2026-07-06 12:29:30', 2),
+(163, 119, 5, 1, NULL, '2026-07-06 12:32:13', 2),
+(164, 120, 8, 1, NULL, '2026-07-06 12:34:57', 2),
+(165, 121, 12, 1, NULL, '2026-07-06 12:39:47', 2),
+(166, 122, 13, 1, NULL, '2026-07-06 12:48:51', 2),
+(167, 123, 13, 1, NULL, '2026-07-06 12:52:26', 2),
+(168, 124, 13, 1, NULL, '2026-07-06 12:56:05', 2),
+(169, 125, 13, 1, NULL, '2026-07-06 12:59:48', 2),
+(170, 126, 13, 1, NULL, '2026-07-06 13:05:12', 2),
+(171, 127, 13, 1, NULL, '2026-07-06 13:08:49', 2),
+(172, 128, 13, 1, NULL, '2026-07-06 13:13:02', 2),
+(173, 129, 13, 1, NULL, '2026-07-06 13:16:02', 2),
+(174, 130, 25, 1, NULL, '2026-07-06 13:19:36', 2),
+(175, 131, 12, 1, NULL, '2026-07-06 13:23:07', 2),
+(176, 132, 7, 1, NULL, '2026-07-06 13:26:28', 2),
+(177, 133, 12, 1, NULL, '2026-07-06 13:29:56', 2),
+(178, 134, 22, 1, NULL, '2026-07-06 13:35:28', 2),
+(179, 135, 26, 1, NULL, '2026-07-06 13:39:50', 2),
+(180, 136, 22, 1, NULL, '2026-07-06 13:45:15', 2),
+(181, 137, 37, 1, NULL, '2026-07-06 13:47:58', 2),
+(182, 138, 8, 1, NULL, '2026-07-06 13:53:28', 2),
+(183, 139, 24, 1, NULL, '2026-07-06 13:57:50', 2),
+(184, 140, 20, 1, NULL, '2026-07-06 14:06:27', 2),
+(185, 141, 7, 1, NULL, '2026-07-06 14:11:24', 2),
+(186, 17, 1, 2, 46, '2026-07-06 14:17:06', 2),
+(187, 142, 3, 1, NULL, '2026-07-06 14:24:54', 2),
+(188, 143, 4, 1, NULL, '2026-07-06 14:29:20', 2),
+(189, 144, 4, 1, NULL, '2026-07-06 14:36:42', 2),
+(190, 145, 24, 1, NULL, '2026-07-06 14:41:39', 2),
+(191, 146, 12, 1, NULL, '2026-07-06 14:48:37', 2),
+(192, 147, 5, 1, NULL, '2026-07-06 14:54:33', 2),
+(193, 148, 10, 1, NULL, '2026-07-06 14:57:53', 2),
+(194, 149, 10, 1, NULL, '2026-07-06 15:03:16', 2),
+(195, 150, 20, 1, NULL, '2026-07-06 15:06:36', 2),
+(196, 151, 6, 1, NULL, '2026-07-06 15:12:26', 2),
+(197, 152, 6, 1, NULL, '2026-07-06 15:16:10', 2),
+(198, 153, 17, 1, NULL, '2026-07-06 15:27:30', 2),
+(199, 154, 10, 1, NULL, '2026-07-06 15:30:42', 2),
+(200, 155, 6, 1, NULL, '2026-07-06 15:34:58', 2),
+(201, 156, 10, 1, NULL, '2026-07-06 15:37:54', 2),
+(202, 157, 6, 1, NULL, '2026-07-06 15:41:38', 2),
+(203, 158, 6, 1, NULL, '2026-07-06 15:46:16', 2),
+(204, 159, 10, 1, NULL, '2026-07-06 15:50:41', 2),
+(205, 160, 10, 1, NULL, '2026-07-06 15:56:20', 2),
+(206, 161, 10, 1, NULL, '2026-07-06 16:00:05', 2),
+(207, 162, 5, 1, NULL, '2026-07-06 16:03:25', 2),
+(208, 163, 10, 1, NULL, '2026-07-06 16:11:11', 2),
+(210, 165, 166, 1, NULL, '2026-07-06 16:26:38', 2),
+(211, 166, 80, 1, NULL, '2026-07-06 16:33:23', 2),
+(212, 167, 50, 1, NULL, '2026-07-06 16:39:07', 2),
+(213, 168, 76, 1, NULL, '2026-07-06 16:43:57', 2),
+(214, 169, 6, 1, NULL, '2026-07-06 16:48:55', 2),
+(215, 170, 6, 1, NULL, '2026-07-06 16:52:27', 2),
+(216, 171, 6, 1, NULL, '2026-07-06 16:55:25', 2),
+(217, 172, 3, 1, NULL, '2026-07-06 16:59:26', 2),
+(218, 173, 1, 1, NULL, '2026-07-06 17:02:54', 2),
+(219, 174, 1, 1, NULL, '2026-07-06 17:09:03', 2);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `operation_type`
+--
+
+CREATE TABLE `operation_type` (
+  `id` int(11) NOT NULL,
+  `name` varchar(50) DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `operation_type`
+--
+
+INSERT INTO `operation_type` (`id`, `name`) VALUES
+(1, 'entrada'),
+(2, 'salida');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `person`
+--
+
+CREATE TABLE `person` (
+  `id` int(11) NOT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `lastname` varchar(50) DEFAULT NULL,
+  `dni` varchar(25) DEFAULT NULL,
+  `ruc` varchar(25) DEFAULT NULL,
+  `company` varchar(255) DEFAULT NULL,
+  `address1` varchar(255) DEFAULT NULL,
+  `address2` varchar(255) DEFAULT NULL,
+  `phone1` varchar(50) DEFAULT NULL,
+  `phone2` varchar(50) DEFAULT NULL,
+  `email1` varchar(100) DEFAULT NULL,
+  `email2` varchar(100) DEFAULT NULL,
+  `kind` int(11) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `person`
+--
+
+INSERT INTO `person` (`id`, `image`, `name`, `lastname`, `dni`, `ruc`, `company`, `address1`, `address2`, `phone1`, `phone2`, `email1`, `email2`, `kind`, `created_at`) VALUES
+(1, NULL, 'RUBEN', 'Jaramillo', '123', NULL, NULL, 'Quitumbe', NULL, '099590222222', NULL, 'ruben.jaramillo@cenestur.edu.ec', NULL, 1, '2026-06-23 09:49:01'),
+(2, NULL, 'cristhian', 'Toabanda', '1723897318', NULL, NULL, 'lucha de los Pobres', NULL, '0984069928', NULL, 'crisstoaa5@gmail.com', NULL, 1, '2026-06-23 13:41:49'),
+(3, NULL, 'cristhian', 'vilcazana', NULL, '1679888090907', 'TOABANDA S.A', 'lucha de los Pobres', NULL, '0984069928', NULL, 'crisstoaa5@gmail.com', NULL, 2, '2026-06-30 16:22:02'),
+(4, NULL, 'LUIS', 'CALDERON', NULL, '0990129185001', 'HIVIMAR', 'Oe 1D JOAQUIN MANCHENO N76-70 MANUEL NAJAS', NULL, '0968589709', NULL, 'XXX', NULL, 2, '2026-07-03 10:27:37');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `product`
+--
+
+CREATE TABLE `product` (
+  `id` int(11) NOT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `barcode` varchar(50) DEFAULT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `inventary_min` int(11) DEFAULT 10,
+  `price_in` float DEFAULT NULL,
+  `price_out` float DEFAULT NULL,
+  `unit` varchar(255) DEFAULT NULL,
+  `presentation` varchar(255) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `category_id` int(11) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT 1
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `product`
+--
+
+INSERT INTO `product` (`id`, `image`, `barcode`, `name`, `description`, `inventary_min`, `price_in`, `price_out`, `unit`, `presentation`, `user_id`, `category_id`, `created_at`, `is_active`) VALUES
+(3, NULL, '7507616377723', 'Manzana delt AVEO', 'aveo sail', 3, 12.67, 15, '6', '', 1, 3, '2026-07-03 08:32:23', 1),
+(4, NULL, '7503431245371', 'Manzana Posterior Completa -AVEO', 'Manzana Aveo Sail', 2, 22.62, 28, '4', '', 1, 3, '2026-07-03 08:36:13', 1),
+(5, NULL, '7501354748628', 'Manzana Delantera NISSAN SENTRA', 'B13', 2, 11.29, 15, '6', '', 1, 3, '2026-07-03 08:38:29', 1),
+(6, NULL, '7505243094655', 'Manzana Delantera KIA RIO R', '', 2, 17.49, 22, '3', '', 1, 3, '2026-07-03 08:40:46', 1),
+(7, NULL, '7501932562784', 'Manzana Posterior NISSAN SENTRA ', 'B13', 2, 17.98, 24, '6', '', 1, 3, '2026-07-03 08:42:20', 1),
+(8, NULL, '7504408913954', 'P.HOMO.AVEO SAIL  22X23 ', 'AVEO SAIL  22X23 DIENTES', 2, 12.56, 18, '6', '', 1, 4, '2026-07-03 08:44:50', 1),
+(9, NULL, '7504931002523', 'P.HOMO.AVEO SAIL  22X22', 'AVEO SAIL', 2, 14.16, 18, '6', '', 1, 4, '2026-07-03 08:53:05', 1),
+(10, NULL, '7502197744031', 'P.HOMO.NISSAN SENTRA 25X23/ ALMERA', 'nissan b13', 2, 15.1, 28, '6', '', 1, 4, '2026-07-03 09:33:29', 1),
+(11, NULL, '7502070172663', 'P.HOMO. NEW. ACCENT. KIA RIO R. 25X22  a 11/18', 'hyunday accel', 2, 15.9, 22, '4', '', 1, 4, '2026-07-03 09:36:14', 1),
+(12, NULL, '7505309433784', 'P.HOMO.HY ACCENT BERNA 25X22', '', 2, 13.37, 22, '4', '', 1, 4, '2026-07-03 09:38:23', 1),
+(13, NULL, '7507684757840', 'SKR.RULIMAN RUEDA DELANTERA AVEO SAIL', '', 2, 14.41, 18, '10', '', 1, 5, '2026-07-03 09:42:44', 1),
+(15, NULL, '7507444258068', 'DRK.RULIMAN RUEDA DELANTERA AVEO SAIL', '', 2, 7.32, 12, '6', '', 1, 5, '2026-07-03 09:48:40', 1),
+(16, NULL, '7508613194481', 'CKF.RULIMAN RUEDA POSTERIOR AVEO SAIL', '', 2, 15, 18, '10', '', 1, 5, '2026-07-03 09:50:23', 1),
+(17, NULL, '7501459257885', 'DRK.RULIMAN RUEDA POSTERIOR AVEO SAIL', '', 2, 7.39, 12, '6', '', 1, 5, '2026-07-03 09:51:51', 1),
+(18, NULL, '7508947794781', 'SKF.RULIMAN RUEDA DELANTERA NISSAN SENTRA .B13', '', 2, 17.24, 28, '4', '', 1, 5, '2026-07-03 09:54:39', 1),
+(19, NULL, '7508703049709', 'SKF. RULIMAN  RUEDA DELANTERA-HYNDAY ACCENT', '', 2, 14.78, 22, '4', '', 1, 5, '2026-07-04 09:13:43', 1),
+(20, NULL, '7503740237138', 'MANZANA POSTERIO ABS -KIA RIO R', '', 2, 38.86, 44, '1', '', 1, 3, '2026-07-04 09:17:26', 1),
+(21, NULL, '7509582488855', 'GMB-BOMBA DE AGUA -AVEO FAMILY 1.5-CORSA WIN', '', 2, 17.86, 24, '6', '', 1, 6, '2026-07-04 09:24:26', 1),
+(22, NULL, '7509770332894', 'DURACO-DIS FRE-NISSAN SENTRA B13', '', 2, 13.56, 20, '6', '', 1, 7, '2026-07-04 09:30:35', 1),
+(23, NULL, '7505911449239', 'DURACO-DIS FRE-AVEO', '', 2, 14.49, 22, '6', '', 1, 7, '2026-07-04 09:32:51', 1),
+(24, NULL, '7501596456860', 'DURACO-DIS FRE-CH -SAIL-SPARK GT', '', 2, 13.3, 22, '6', '', 1, 7, '2026-07-04 09:36:14', 1),
+(25, NULL, '7508007055514', 'DURACO-DIS FRE-SAIL 1.5- A 17-23', '', 2, 14.33, 22, '4', '', 1, 7, '2026-07-04 09:43:50', 1),
+(26, NULL, '7509129589819', 'DURACO-TAMBOR-CH AVEO', '', 2, 13.62, 22, '6', '', 1, 8, '2026-07-04 09:45:53', 1),
+(27, NULL, '7507308551032', 'DURACO-TAMBOR-NISSAN SENTRA B13', '', 2, 15.61, 24, '6', '', 1, 8, '2026-07-04 09:48:24', 1),
+(28, NULL, '7502670841940', 'DURACO-TAMBOR-SAIL 1.4 SIN ABS', '', 2, 14.83, 22, '4', '', 1, 8, '2026-07-04 09:50:33', 1),
+(29, NULL, '7505720384846', 'DRK-BANDA- NISSAN ALTERNADOR-4PK-0805', '', 2, 3.07, 6, '6', '', 1, 9, '2026-07-04 09:53:45', 1),
+(30, NULL, '7502006266891', 'DRK-BANDA- NISSAN HIDRAULICO-4PK-0810', '', 2, 3.08, 6, '6', '', 1, 9, '2026-07-04 09:55:55', 1),
+(31, NULL, '7508137150841', 'DAICO B.ACCESORIOS -AVEO 6PK-1875', '', 2, 10.09, 18, '10', '', 1, 9, '2026-07-04 09:58:45', 1),
+(32, NULL, '7509033301177', 'DAICO B.ACCESORIOS - S/AC- SAIL-6PK-1715', '', 2, 15.42, 20, '6', '', 1, 9, '2026-07-04 10:02:01', 1),
+(33, NULL, '7504159074605', 'DAICO B.ACCESORIOS - CON/AC- SAIL-6PK-1790', '', 2, 13.8, 20, '7', '', 1, 9, '2026-07-04 10:03:57', 1),
+(34, NULL, '7503740415929', 'DRK-MANZANA POSTERIOR-HY ACCENT/ GETZ* KIA X CITE', '', 2, 31.43, 40, '4', '', 1, 3, '2026-07-04 10:10:58', 1),
+(35, NULL, '7504522274080', 'DURACO-DIS FRE-NEW ACCENT-A12-19', '', 2, 17.73, 24, '6', '', 1, 7, '2026-07-04 10:44:36', 1),
+(36, NULL, '7502681716751', 'MANNOL 1540/ 5LT', '', 2, 29.1, 45, '4', '', 1, 1, '2026-07-04 11:21:59', 1),
+(37, NULL, '7503825230425', 'MANNOL 10W30 G', '', 8, 23.57, 32, '32', '', 1, 1, '2026-07-04 11:24:55', 1),
+(38, NULL, '7503433949323', 'MANNOL  5W30', '', 8, 27.84, 39, '12', '', 1, 1, '2026-07-04 11:27:23', 1),
+(39, NULL, '7507238181657', 'MANNOL 10W30  1L', '', 10, 7.15, 9.5, '20', '', 1, 1, '2026-07-04 11:29:36', 1),
+(40, NULL, '7507062484845', 'MANNOL GRASA MULTIUSO 1L', '', 4, 3.81, 10, '12', '', 1, 1, '2026-07-04 11:39:11', 1),
+(41, NULL, '7502193944530', 'MANNOL ADITIVO -CERAMO-ESTER-MANTENIMIENTO', '', 2, 14.36, 19, '6', '', 1, 1, '2026-07-04 11:41:19', 1),
+(42, NULL, '7502117147291', 'MANNOL MOTOR DOCTOR-CONSUMO-COMPRESION', '', 2, 6.18, 12, '6', '', 1, 1, '2026-07-04 11:43:25', 1),
+(43, NULL, '7501808642690', 'MANNOL LIMPIADOR-INYECTORES-GASOLINA', '', 2, 2.95, 7, '6', '', 1, 1, '2026-07-04 11:44:55', 1),
+(44, NULL, '7507693507572', 'BARDAHL-ADITIVO DE LA CAJA', '', 4, 12.23, 18, '10', '', 1, 1, '2026-07-04 11:51:36', 1),
+(45, NULL, '7502452310665', 'AGUA DESTILADA-1LT', '', 4, 0.62, 1.25, '12', '', 1, 1, '2026-07-04 11:54:09', 1),
+(46, NULL, '7508891618844', 'SIMONIS-UV3-CHICLE', '', 4, 4.8, 6.5, '8', '', 1, 10, '2026-07-04 11:56:56', 1),
+(47, NULL, '7503902717650', 'SIMONIS-UV3-CITRUS', '', 2, 4.8, 6.5, '4', '', 1, 10, '2026-07-04 11:59:27', 1),
+(48, NULL, '7503291929994', 'AREON-AMBIENTAL-COLGANTE DISPLEY', '', 20, 0.69, 1, '72', '', 1, 10, '2026-07-04 12:02:05', 1),
+(49, NULL, '7505076471461', 'LIMPIA PARABRISAS-SACHET', '', 10, 0.49, 1, '50', '', 1, 10, '2026-07-04 12:03:55', 1),
+(50, NULL, '7507646545535', 'MANNOL-W40', '', 2, 2.61, 6, '6', '', 1, 1, '2026-07-04 12:07:13', 1),
+(51, NULL, '7509985658628', 'REFRIGERANTE ROJO ABRO-G', '', 4, 2.91, 4, '6', '', 1, 1, '2026-07-04 12:09:22', 1),
+(52, NULL, '7501529823399', 'REFRIGERANTE VERDE ABRO-G', '', 4, 2.91, 4, '18', '', 1, 1, '2026-07-04 12:10:48', 1),
+(53, NULL, '7503440674526', 'REFRIGERANTE ROJO ABRO-CUARTO', '', 4, 1.2, 2, '12', '', 1, 1, '2026-07-04 12:12:37', 1),
+(57, NULL, '7504457323203', 'DIRECCION SAIL1.4', '', 1, 100.17, 140, '2', '', 1, 11, '2026-07-04 12:29:47', 1),
+(56, NULL, '7508897404717', 'MOTOR ARRANQUE-HY.ACCENT-RD12-8-DIENTES', '', 1, 37.73, 60, '1', '', 1, 2, '2026-07-04 12:28:21', 1),
+(58, NULL, '7506443585377', 'CARTER DEL MOTOR AVEO', '', 1, 31.97, 42, '1', '', 1, 12, '2026-07-06 06:40:35', 1),
+(59, NULL, '7503030171881', 'J. EMPAQUES HY ACCENT-KIA RIO R-A12-16', '', 1, 23.25, 33, '3', '', 1, 13, '2026-07-06 06:55:10', 1),
+(60, NULL, '7507565418997', 'BASE MOTOR POSTERIOR HY ACCENT- RIO XCITE 06-14', '', 1, 13.36, 20, '2', '', 1, 14, '2026-07-06 07:00:53', 1),
+(61, NULL, '7507970466384', 'EMPAQUE CABEZOTE HY ACCENT - KIA RIO-XCITE', '', 2, 2.37, 7, '7', '', 1, 13, '2026-07-06 07:15:18', 1),
+(62, NULL, '7507253349107', 'EMP CABEZOTE HY ACCENT-ELANTRA-VELOSTER-RIO R 11-1', '', 2, 4.15, 12, '8', '', 1, 13, '2026-07-06 07:20:20', 1),
+(63, NULL, '7503783914608', 'EMP. TAPA VALVULAS HY ACCENT -VERNA-MATRIX-GETZ', '', 2, 1.58, 6, '10', '', 1, 13, '2026-07-06 07:24:50', 1),
+(64, NULL, '7508848018010', 'EMP. TAPA VALVULAS NEW ACCENT KIA RIO', '', 2, 2.79, 8, '10', '', 1, 13, '2026-07-06 07:28:13', 1),
+(65, NULL, '7506949554212', 'RETEN BUJIA HY ACCENT VERNA-GETZ MATRIX', '', 5, 2.17, 3.5, '20', '', 1, 15, '2026-07-06 07:35:23', 1),
+(66, NULL, '7506914629054', 'MOTOR DE ARRANQUE NISSAN SENTRA B13 (8 DIENTES)', '', 1, 38.43, 48, '1', '', 1, 16, '2026-07-06 07:41:14', 1),
+(67, NULL, '7503621062021', 'BOMBA AGUA CH.SAIL-1.5', '', 2, 23.21, 30, '4', '', 1, 6, '2026-07-06 07:44:11', 1),
+(68, NULL, '7506254142881', 'BOMBA DE AGUA NEW ACCENT 1.4 - PICANTO R 17-SOLUTO', '', 2, 18.14, 24, '4', '', 1, 6, '2026-07-06 07:48:13', 1),
+(69, NULL, '7506135889476', 'BOMBA DE AGUA KIA PICANTO R- 1.0', '', 1, 15.7, 25, '2', '', 1, 6, '2026-07-06 07:53:19', 1),
+(70, NULL, '7502528110494', 'BOMBA DE AGUA HY VERNA  GETZ MATRIX ', '', 2, 13.91, 20, '4', '', 1, 6, '2026-07-06 07:56:29', 1),
+(71, NULL, '7503398140163', 'MOBIS-TERMOSTATO HY ACCENT- RB 11-KIA RIO R VELOST', '', 2, 9.93, 15, '10', '', 1, 17, '2026-07-06 08:00:55', 1),
+(72, NULL, '7502948436904', 'ALT-BOBINA-HY ACCENT -RB KIA RIO R', '', 1, 14, 20, '3', '', 1, 18, '2026-07-06 08:07:39', 1),
+(73, NULL, '7504526039619', 'CAUCHO BARRA ESTABILIZADORA AVEO', '', 6, 0.48, 2, '20', '', 1, 19, '2026-07-06 08:15:28', 1),
+(74, NULL, '7505514569514', 'BU PEQ-MESA-HY ACCENT -RIO R-GRAND I10-PICANTO R', '', 10, 1.23, 5, '40', '', 1, 20, '2026-07-06 08:27:01', 1),
+(75, NULL, '7501941433762', 'BUJE.GRANDE-MESA HY 12 ELANTRA', '', 4, 3.17, 7, '10', '', 1, 20, '2026-07-06 08:33:10', 1),
+(76, NULL, '7502412006035', 'CAUCHO BARRA ESTABILIZADORA KIA RIO R-16-21  ', '', 6, 0.81, 2.5, '20', '', 1, 19, '2026-07-06 08:36:55', 1),
+(78, NULL, '7507882279014', 'CAUCHO BARRA ESTABILIZADORA HY ACCENT 12-20', '', 4, 0.75, 2.5, '9', '', 1, 19, '2026-07-06 08:46:06', 1),
+(79, NULL, '7502982010993', 'Z-FRENO-HY ACCENT 12 ELANTRA RIO R-GRAN 10 SOLUTO', '', 2, 7.89, 15, '10', '', 1, 21, '2026-07-06 08:51:19', 1),
+(80, NULL, '7505074716330', 'ZAPATA KIA PICANTO R 2018', '', 2, 7.66, 15, '6', '', 1, 21, '2026-07-06 08:56:42', 1),
+(81, NULL, '7501876844770', 'MTR ARRANQUE AVEO-DAEWOO LANOS 9 DIENTES LARGO', '', 1, 34.92, 48, '2', '', 1, 16, '2026-07-06 09:00:46', 1),
+(82, NULL, '7509536078121', 'BOMBA DE AGUA SAIL 1.4', '', 2, 17.31, 25, '5', '', 1, 6, '2026-07-06 09:05:16', 1),
+(83, NULL, '7507365744607', 'PASTILLAS DE FRENO CH-SAIL 1.4', '', 5, 6.26, 13, '12', '', 1, 22, '2026-07-06 09:09:50', 1),
+(84, NULL, '7508789177039', 'ZAPATAS CH-SAIL', '', 2, 8.76, 15, '10', '', 1, 21, '2026-07-06 09:17:25', 1),
+(85, NULL, '7502736442644', 'JUEGO DE EMPAQUES AVEO-CHEVY TAXI 1.5', '', 2, 14.27, 25, '10', '', 1, 13, '2026-07-06 09:27:08', 1),
+(86, NULL, '7509047149474', 'ORG-HORQUILLA EMBRAGUE AVEO-TIPO U', '', 2, 15.46, 22, '9', '', 1, 23, '2026-07-06 09:30:41', 1),
+(87, NULL, '7503510411919', 'MANGERA BLOCK A CALEFACCION', '', 2, 2.22, 8, '10', '', 1, 24, '2026-07-06 09:44:58', 1),
+(88, NULL, '7503035176679', 'EMP.TAP.VAL -AVEO FAMILY 1.5', '', 2, 0.83, 4, '9', '', 1, 13, '2026-07-06 09:49:48', 1),
+(89, NULL, '7509699947049', 'CAUCHO TUBO ESCAPE- AVEO-TODOS', '', 5, 0.56, 2, '20', '', 1, 19, '2026-07-06 09:53:29', 1),
+(90, NULL, '7507885058491', 'EMP.TAP.VAL - SPARK -LT', '', 2, 1.18, 4, '5', '', 1, 13, '2026-07-06 09:57:36', 1),
+(91, NULL, '7507688961805', 'BOMBA DE AGUA AVEO FAMILY 1.5-CORSA WIN DW', '', 2, 12.1, 18, '4', '', 1, 6, '2026-07-06 10:01:47', 1),
+(92, NULL, '7506752151727', 'EMP.TAPA VALVULAS CH-AVEO 1.4-1.6', '', 3, 1.5, 6, '9', '', 1, 13, '2026-07-06 10:05:19', 1),
+(93, NULL, '7509626388521', 'EMP.MULTIPLE ESCAPE -AVEO-1.4-1.6', '', 3, 1.35, 5, '10', '', 1, 13, '2026-07-06 10:08:10', 1),
+(94, NULL, '7501458387883', 'EMP. CABEZOTE AVEO-1.6 -2 LABRIMAS', '', 5, 2.56, 7, '20', '', 1, 13, '2026-07-06 10:11:55', 1),
+(95, NULL, '7504909054208', 'BASE MOTOR LH-AVEO TODOS-', '', 1, 24.32, 30, '2', '', 1, 14, '2026-07-06 10:15:10', 1),
+(96, NULL, '7502968097339', 'BOMBA COMBUSTIBLE COMPLETA AVEO', '', 1, 42.4, 60, '3', '', 1, 2, '2026-07-06 10:20:59', 1),
+(97, NULL, '7501846875743', 'BOMBA DE AGUA AVEO 1.4-1.6', '', 2, 3.85, 18, '4', '', 1, 6, '2026-07-06 10:25:11', 1),
+(98, NULL, '7504475168973', 'PASTILLAS DE FRENO SPARK  GT', '', 2, 8.94, 15, '10', '', 1, 22, '2026-07-06 10:31:30', 1),
+(99, NULL, '7505028034466', 'PASTILLAS POST-NISSAN VERSA TIIRA', '', 2, 9.22, 16, '4', '', 1, 22, '2026-07-06 10:35:57', 1),
+(100, NULL, '7508707795907', 'PASTILLAS CH DMAX -2009-2022', '', 2, 12.21, 20, '6', '', 1, 22, '2026-07-06 10:39:10', 1),
+(101, NULL, '7503605982794', 'PASTILLAS NEW ACCENT -KIA RIO R-CERATO IONIQ-ELANT', '', 4, 11.95, 16, '12', '', 1, 22, '2026-07-06 10:43:26', 1),
+(102, NULL, '7508489574715', 'PASTILLAS CH SAIL-1.5', '', 2, 9.86, 16, '12', '', 1, 22, '2026-07-06 10:46:41', 1),
+(103, NULL, '7509732227451', 'PASTILLA CH-LUV-2.2-2.3 TROOPER 2.6', '', 3, 7.17, 14, '10', '', 1, 22, '2026-07-06 10:51:40', 1),
+(104, NULL, '7504822753715', 'PASTILLAS CH VITARA-3 PTS 89-98', '', 2, 5.66, 13, '6', '', 1, 22, '2026-07-06 10:55:49', 1),
+(105, NULL, '7501415533482', 'PASTILLAS NISSAN SENTRA  B-13', '', 4, 6.28, 12, '12', '', 1, 22, '2026-07-06 10:58:42', 1),
+(106, NULL, '7504574109025', 'PASTILLAS GRAN VITARA 1.6 /3 PUERTAS', '', 2, 5.83, 12, '6', '', 1, 22, '2026-07-06 11:03:09', 1),
+(107, NULL, '7507551946346', 'KIT DE EMBRAGUE CH-AVEO 1.5', '', 1, 43.94, 60, '3', '', 1, 25, '2026-07-06 11:06:49', 1),
+(108, NULL, '7505416195271', 'KIT DE EMBRAGUE AVEO 1.4- 1.6', '', 2, 37.78, 60, '4', '', 1, 25, '2026-07-06 11:09:57', 1),
+(109, NULL, '7509140989300', 'KIT DE EMBRAGUE NEW SAIL-1.5', '', 1, 44.94, 75, '2', '', 1, 25, '2026-07-06 11:49:28', 1),
+(110, NULL, '7505690880332', 'KIT DE EMBRAGUE CH-SAIL 1.4', '', 1, 40.64, 60, '3', '', 1, 25, '2026-07-06 11:52:44', 1),
+(111, NULL, '7502379688848', 'KIT DE EMBRAGUE HY VERNA GETZ -KIA XCITE', '', 1, 42.56, 60, '2', '', 1, 25, '2026-07-06 11:56:11', 1),
+(112, NULL, '7506428121739', 'KIT DE EMBRAGUE NEW ACCENT RB-KIA RIO R', '', 1, 42.31, 60, '3', '', 1, 25, '2026-07-06 11:59:01', 1),
+(113, NULL, '7507296547502', 'PASTILLAS AVEO DAEWOO', '', 5, 6.19, 13, '10', '', 1, 22, '2026-07-06 12:01:55', 1),
+(114, NULL, '7507603989529', 'ZAPATAS AVEO SPARK GT- BEAT', '', 4, 8.42, 15, '10', '', 1, 21, '2026-07-06 12:04:50', 1),
+(115, NULL, '7503509460200', 'ZAPATAS  NISSAN SENTRA B13-B14', '', 4, 9.23, 15, '10', '', 1, 21, '2026-07-06 12:07:36', 1),
+(116, NULL, '7505220737884', 'ZAPATAS HY ACCENT KIA XCITE', '', 4, 9, 16, '10', '', 1, 21, '2026-07-06 12:14:21', 1),
+(117, NULL, '7508257039246', 'ZAPATAS FRENO NISSAN TIIDA', '', 2, 10.32, 16, '6', '', 1, 21, '2026-07-06 12:24:18', 1),
+(118, NULL, '7507739014859', 'AMORTIGUADOR DELT -AVEO DR', '', 2, 15.38, 25, '5', '', 1, 26, '2026-07-06 12:29:30', 1),
+(119, NULL, '7506863381947', 'AMORTIGUADOR DELT -AVEO- LH', '', 2, 15.38, 25, '5', '', 1, 26, '2026-07-06 12:32:13', 1),
+(120, NULL, '7502755063092', 'AMORTIGUADOR POST AVEO-SAIL', '', 4, 11.71, 18, '8', '', 1, 26, '2026-07-06 12:34:57', 1),
+(121, NULL, '7503854135827', 'FILTRO AIRE HY ACCENT-RIO XCITE', '', 4, 2.26, 5, '12', '', 1, 27, '2026-07-06 12:39:47', 1),
+(122, NULL, '7507921164096', 'FILTRO AIRE NISSAN TIIDA', '', 4, 2.77, 5, '13', '', 1, 27, '2026-07-06 12:48:51', 1),
+(123, NULL, '7509959722168', 'FILTRO AIRE KIA SOLUTO X CITE HY VERNA', '', 4, 2.74, 5, '13', '', 1, 27, '2026-07-06 12:52:26', 1),
+(124, NULL, '7504088877524', 'FILTRO AIRE HY TUCSON  2016 SPORTAGE', '', 4, 2.77, 5, '13', '', 1, 27, '2026-07-06 12:56:05', 1),
+(125, NULL, '7502100759567', 'FILTRO AIRE HY VERNA ', '', 4, 2.15, 5, '13', '', 1, 27, '2026-07-06 12:59:48', 1),
+(126, NULL, '7508878931057', 'FILTRO AIRE KIA RIO LT', '', 4, 3.26, 5, '13', '', 1, 27, '2026-07-06 13:05:12', 1),
+(127, NULL, '7503241733844', 'FILTRO AIRE NEW ACCENT -KIA RIO R', '', 4, 2.17, 5, '13', '', 1, 27, '2026-07-06 13:08:49', 1),
+(128, NULL, '7509283720146', 'FILTRO AIRE LUV 2.3', '', 4, 2.15, 5, '13', '', 1, 27, '2026-07-06 13:13:02', 1),
+(129, NULL, '7505141618034', 'FILTRO AIRE SAIL 1.4', '', 4, 2.39, 5, '13', '', 1, 27, '2026-07-06 13:16:02', 1),
+(130, NULL, '7507633647786', 'FILTRO AIRE AVEO ', '', 5, 1.69, 5, '25', '', 1, 27, '2026-07-06 13:19:36', 1),
+(131, NULL, '7509548770889', 'FILTRO AIRE NEW SAIL 1.5', '', 4, 2, 5, '12', '', 1, 27, '2026-07-06 13:23:07', 1),
+(132, NULL, '7502292097504', 'FILTRO AIRE NISSAN SENTRA B13', '', 3, 2.24, 5, '7', '', 1, 27, '2026-07-06 13:26:28', 1),
+(133, NULL, '7504459518738', 'FILTRO AIRE GREAT-WALL N4', '', 4, 2.46, 5, '12', '', 1, 27, '2026-07-06 13:29:56', 1),
+(134, NULL, '7503696010754', 'FILTRO ACEITE NISSAN ROCA 3/4', '', 5, 1.25, 4, '22', '', 1, 27, '2026-07-06 13:35:28', 1),
+(135, NULL, '7504953826111', 'FILTRO ACEITE SAIL 1.4-1.5  ROSCA M18', '', 5, 1.14, 4, '26', '', 1, 27, '2026-07-06 13:39:50', 1),
+(136, NULL, '7507793340029', 'FILTRO ACEITE HYUNDA ROSCA M20', '', 5, 1.25, 4, '22', '', 1, 27, '2026-07-06 13:45:15', 1),
+(137, NULL, '7507680278618', 'FILTRO ACEITE AVEO ROSCA M20', '', 5, 1.23, 4, '37', '', 1, 27, '2026-07-06 13:47:58', 1),
+(138, NULL, '7509471631294', 'FILTRO DE CONBUSTIBLE  NISSAN B13', '', 4, 1.83, 5, '8', '', 1, 27, '2026-07-06 13:53:28', 1),
+(139, NULL, '7501271098817', 'FILTRO COMBUSTIBLE CH-SAIL 1.4', '', 5, 2.04, 5, '24', '', 1, 27, '2026-07-06 13:57:50', 1),
+(140, NULL, '7508559748292', 'FILTRO COMBUSTIBLE AVEO ', '', 5, 1.51, 5, '20', '', 1, 27, '2026-07-06 14:06:27', 1),
+(141, NULL, '7504742618951', 'REFRIGERANTE MANNOL AMARILLO AG13  G ', '', 4, 14.34, 20, '7', '', 1, 1, '2026-07-06 14:11:24', 1),
+(142, NULL, '7501721316924', 'FILTRO SUMERGIBLE  TOYOTA YARIX 1.3 -1.4 2003/2005', '', 2, 10.53, 18, '3', '', 1, 27, '2026-07-06 14:24:54', 1),
+(143, NULL, '7507186052820', 'FILTRO SUMERGIBLE  NISSAN TIIDA ', '', 2, 13.02, 18, '4', '', 1, 27, '2026-07-06 14:29:20', 1),
+(144, NULL, '7503009700545', 'FILTRO SUMERGIBLE SUSUKI SZ TOYOTA YARIS', '', 2, 9.9, 16, '4', '', 1, 27, '2026-07-06 14:36:42', 1),
+(145, NULL, '7501927309538', 'SILICON GRIS MANNOL', '', 4, 3.03, 4, '24', '', 1, 28, '2026-07-06 14:41:39', 1),
+(146, NULL, '7508328693908', 'FILTRO SUMERGIBLE HY ACCENT RB 2012', '', 4, 9.72, 18, '12', '', 1, 27, '2026-07-06 14:48:37', 1),
+(147, NULL, '7501736436629', 'FILTRO SUMERGIBLE  HY ACCENT-KIA RIO XCITE', '', 2, 10.53, 18, '5', '', 1, 27, '2026-07-06 14:54:33', 1),
+(148, NULL, '7502945631757', 'TAIPE  ABRO', '', 4, 0.3, 0.75, '10', '', 1, 28, '2026-07-06 14:57:53', 1),
+(149, NULL, '7503812901181', 'BUJE MESA SUPERIOR LUV 2.3 D-MAX 4X4', '', 4, 3.25, 6, '10', '', 1, 20, '2026-07-06 15:03:16', 1),
+(150, NULL, '7504483412185', 'CAUCHOS DE LA DIRECCION AVEOS', '', 4, 2.39, 4, '20', '', 1, 19, '2026-07-06 15:06:36', 1),
+(151, NULL, '7501372838216', 'GUARDA POLVO PUNTA HOMO CH. SPARK', '', 4, 2.11, 5, '6', '', 1, 19, '2026-07-06 15:12:26', 1),
+(152, NULL, '7502714500480', 'GUARDA POLVO TRICETA SPARK LT', '', 4, 2.11, 5, '6', '', 1, 19, '2026-07-06 15:16:10', 1),
+(153, NULL, '7502618017137', 'GUARDA POLVO PUNTA HOMO CH. AVEO', '', 4, 2, 5, '17', '', 1, 19, '2026-07-06 15:27:30', 1),
+(154, NULL, '7504097002383', 'GUARDA POLVO TRICETA AVEO ', '', 4, 2.36, 5.5, '10', '', 1, 19, '2026-07-06 15:30:42', 1),
+(155, NULL, '7504218872292', 'GUARDA POLVO PUNTA HOMO HY ACCENT -KIA RIO', '', 2, 2.11, 5, '6', '', 1, 19, '2026-07-06 15:34:58', 1),
+(156, NULL, '7509839837790', 'CAUCHO DIRECCION NISSAN SENTRA B13', '', 4, 2.34, 5, '10', '', 1, 19, '2026-07-06 15:37:54', 1),
+(157, NULL, '7509928335313', 'GUARDA POLVO PUNTA HOMO NISSAN SENTRA B13', '', 2, 2.9, 5, '6', '', 1, 19, '2026-07-06 15:41:38', 1),
+(158, NULL, '7508356052903', 'CAPUCHON TRICETA NISSAN SENTRA B13', '', 2, 2.9, 5, '6', '', 1, 19, '2026-07-06 15:46:16', 1),
+(159, NULL, '7501381467509', 'MANGUERA CALEFACCION AVEO', '', 4, 3.48, 8, '10', '', 1, 24, '2026-07-06 15:50:41', 1),
+(160, NULL, '7505719922168', 'MANGUERA CALEFACCION AVEO 1.6', '', 4, 4.21, 9.5, '10', '', 1, 24, '2026-07-06 15:56:20', 1),
+(161, NULL, '7507659580291', 'MANGUERA DEPOSITO AUXILIAR AVEO', '', 4, 2.83, 8, '10', '', 1, 24, '2026-07-06 16:00:05', 1),
+(162, NULL, '7503407451632', 'MANGUERA CALEFACCION AVEO EMOTION', '', 2, 4.12, 9.5, '5', '', 1, 24, '2026-07-06 16:03:25', 1),
+(163, NULL, '7502233497498', 'MANGUERA CALEFACCION AVEO 1.6 LARGA', '', 4, 4.54, 8.5, '10', '', 1, 24, '2026-07-06 16:11:11', 1),
+(165, NULL, '7507773624094', 'BUJIA BKR5E-11', '', 10, 1.94, 3, '166', '', 1, 2, '2026-07-06 16:26:38', 1),
+(166, NULL, '7508617828040', 'BUJIA BPR5EY', '', 10, 1.74, 3, '80', '', 1, 2, '2026-07-06 16:33:23', 1),
+(167, NULL, '7505894065372', 'BUJIA NPK-DCPR7E-SAIL 1.4 SPARK GT BEAT', '', 10, 2.43, 5, '50', '', 1, 2, '2026-07-06 16:39:07', 1),
+(168, NULL, '7502059878285', 'BUJIA NGK LZKR6B-10E NEW ACCENT KIA RIO R SAIL 1.5', '', 10, 3, 5, '76', '', 1, 2, '2026-07-06 16:43:57', 1),
+(169, NULL, '7503349396845', 'BUJIA NGK-LZKAR7A-NISSAN TIIDA VERSA-RENAULT', '', 10, 3.02, 5, '6', '', 1, 2, '2026-07-06 16:48:55', 1),
+(170, NULL, '7503887678688', 'NGK CABLE BUJIA-AVEO FAMILY 1.5', '', 2, 18.64, 28, '6', '', 1, 2, '2026-07-06 16:52:27', 1),
+(171, NULL, '7504560752001', 'NGK CABLE BUJIA- AVEO ACTIVO 1.6', '', 2, 27.1, 35, '6', '', 1, 2, '2026-07-06 16:55:25', 1),
+(172, NULL, '7506605531318', 'NGK CABLE BUJIA- NISSAN SENTRA B13', '', 2, 28.34, 38, '3', '', 1, 2, '2026-07-06 16:59:26', 1),
+(173, NULL, '7502341594018', 'NGK CABLE BUJIA- HY TUCSON -KIA SPORTAGE 2.0', '', 1, 35.74, 46, '1', '', 1, 2, '2026-07-06 17:02:54', 1),
+(174, NULL, '7503085236899', 'NGK CABLE BUJIA- HY GRAND i10-i20-1,2-kIA PICANTO', '', 1, 30.35, 45, '1', '', 1, 2, '2026-07-06 17:09:03', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `sell`
+--
+
+CREATE TABLE `sell` (
+  `id` int(11) NOT NULL,
+  `person_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `operation_type_id` int(11) DEFAULT 2,
+  `box_id` int(11) DEFAULT NULL,
+  `total` double DEFAULT NULL,
+  `cash` double DEFAULT NULL,
+  `discount` double DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `branch_id` int(11) DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `sell`
+--
+
+INSERT INTO `sell` (`id`, `person_id`, `user_id`, `operation_type_id`, `box_id`, `total`, `cash`, `discount`, `created_at`, `branch_id`) VALUES
+(38, 3, 1, 1, NULL, NULL, NULL, NULL, '2026-07-03 15:17:32', 1),
+(37, NULL, 1, 1, NULL, NULL, NULL, NULL, '2026-07-03 15:12:25', 1),
+(4, NULL, 2, 1, NULL, NULL, NULL, NULL, '2026-06-23 08:00:13', 2),
+(36, 3, 1, 1, NULL, NULL, NULL, NULL, '2026-07-03 14:38:00', 1),
+(6, NULL, 2, 1, NULL, NULL, NULL, NULL, '2026-06-23 08:20:58', 2),
+(39, 3, 1, 1, NULL, NULL, NULL, NULL, '2026-07-03 15:18:48', 1),
+(9, NULL, 2, 1, NULL, NULL, NULL, NULL, '2026-06-23 13:18:15', 2),
+(10, NULL, 1, 1, NULL, NULL, NULL, NULL, '2026-06-23 13:21:26', 2),
+(11, NULL, 1, 1, NULL, NULL, NULL, NULL, '2026-06-23 13:26:06', 2),
+(12, NULL, 1, 1, NULL, NULL, NULL, NULL, '2026-06-23 14:02:28', 1),
+(13, NULL, 1, 1, NULL, NULL, NULL, NULL, '2026-06-23 14:05:20', 2),
+(16, NULL, 2, 1, NULL, NULL, NULL, NULL, '2026-06-23 14:24:06', 1),
+(17, NULL, 2, 1, NULL, NULL, NULL, NULL, '2026-06-23 14:25:39', 1),
+(18, NULL, 1, 1, NULL, NULL, NULL, NULL, '2026-06-29 17:20:35', 2),
+(20, NULL, 1, 1, NULL, NULL, NULL, NULL, '2026-06-29 17:25:14', 1),
+(21, NULL, 2, 1, NULL, NULL, NULL, NULL, '2026-06-29 17:34:03', 2),
+(45, 3, 1, 1, NULL, NULL, NULL, NULL, '2026-07-04 12:43:07', 1),
+(46, NULL, 2, 2, NULL, 12, NULL, 0, '2026-07-06 14:17:06', 2),
+(27, NULL, 1, 1, NULL, NULL, NULL, NULL, '2026-06-30 20:53:53', 1),
+(28, 3, 1, 1, NULL, NULL, NULL, NULL, '2026-06-30 20:55:14', 2),
+(35, 3, 1, 1, NULL, NULL, NULL, NULL, '2026-07-03 14:32:35', 1),
+(31, 3, 1, 1, NULL, NULL, NULL, NULL, '2026-07-01 04:42:55', 2),
+(32, 3, 1, 1, NULL, NULL, NULL, NULL, '2026-07-01 04:45:47', 1),
+(33, NULL, 1, 1, NULL, NULL, NULL, NULL, '2026-07-03 08:22:30', 1),
+(34, NULL, 1, 1, NULL, NULL, NULL, NULL, '2026-07-03 08:24:01', 2);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `user`
+--
+
+CREATE TABLE `user` (
+  `id` int(11) NOT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `lastname` varchar(50) DEFAULT NULL,
+  `username` varchar(50) DEFAULT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `password` varchar(60) DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `is_admin` tinyint(1) NOT NULL DEFAULT 0,
+  `kind` int(11) NOT NULL DEFAULT 0,
+  `created_at` datetime DEFAULT NULL,
+  `branch_id` int(11) DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `user`
+--
+
+INSERT INTO `user` (`id`, `name`, `lastname`, `username`, `email`, `password`, `image`, `is_active`, `is_admin`, `kind`, `created_at`, `branch_id`) VALUES
+(1, 'Administrador', '', NULL, 'admin', '90b9aa7e25f80cf4f64e990b78a9fc5ebd6cecad', NULL, 1, 1, 0, '2026-06-22 20:16:41', 1),
+(2, 'ventas1', 'ventas1', 'ventas1', 'ventas@ventas.com', '10470c3b4b1fed12c3baac014be15fac67c6e815', NULL, 1, 0, 1, NULL, 2);
+
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `box`
+--
+ALTER TABLE `box`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `branch`
+--
+ALTER TABLE `branch`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `category`
+--
+ALTER TABLE `category`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `configuration`
+--
+ALTER TABLE `configuration`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `short` (`short`),
+  ADD UNIQUE KEY `name` (`name`);
+
+--
+-- Indices de la tabla `operation`
+--
+ALTER TABLE `operation`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `product_id` (`product_id`),
+  ADD KEY `operation_type_id` (`operation_type_id`),
+  ADD KEY `sell_id` (`sell_id`),
+  ADD KEY `branch_id` (`branch_id`);
+
+--
+-- Indices de la tabla `operation_type`
+--
+ALTER TABLE `operation_type`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `person`
+--
+ALTER TABLE `person`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `product`
+--
+ALTER TABLE `product`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `category_id` (`category_id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Indices de la tabla `sell`
+--
+ALTER TABLE `sell`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `box_id` (`box_id`),
+  ADD KEY `operation_type_id` (`operation_type_id`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `person_id` (`person_id`),
+  ADD KEY `branch_id` (`branch_id`);
+
+--
+-- Indices de la tabla `user`
+--
+ALTER TABLE `user`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `branch_id` (`branch_id`);
+
+--
+-- AUTO_INCREMENT de las tablas volcadas
+--
+
+--
+-- AUTO_INCREMENT de la tabla `box`
+--
+ALTER TABLE `box`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT de la tabla `branch`
+--
+ALTER TABLE `branch`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT de la tabla `category`
+--
+ALTER TABLE `category`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+
+--
+-- AUTO_INCREMENT de la tabla `configuration`
+--
+ALTER TABLE `configuration`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `operation`
+--
+ALTER TABLE `operation`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=220;
+
+--
+-- AUTO_INCREMENT de la tabla `operation_type`
+--
+ALTER TABLE `operation_type`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT de la tabla `person`
+--
+ALTER TABLE `person`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT de la tabla `product`
+--
+ALTER TABLE `product`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=175;
+
+--
+-- AUTO_INCREMENT de la tabla `sell`
+--
+ALTER TABLE `sell`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
+
+--
+-- AUTO_INCREMENT de la tabla `user`
+--
+ALTER TABLE `user`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

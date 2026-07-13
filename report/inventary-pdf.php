@@ -1,0 +1,57 @@
+<?php
+include "../core/autoload.php";
+include "../core/app/autoload.php";
+Core::$root="../";
+
+require('../fpdf/fpdf.php');
+
+class PDF extends FPDF
+{
+function Header()
+{
+    $this->SetFont('Arial','B',20);
+    $this->Cell(80);
+    $this->Cell(30,10,'JAMAAL',0,0,'C');
+    $this->Ln(20);
+}
+
+function Footer()
+{
+    $this->SetY(-15);
+    $this->SetFont('Arial','I',8);
+    $this->Cell(0,10,'Pagina '.$this->PageNo().'/{nb}',0,0,'C');
+}
+}
+
+$selected_branch_id = (isset($_GET["branch_id"]) && $_GET["branch_id"] !== "") ? intval($_GET["branch_id"]) : null;
+$products = ProductData::getAll();
+
+$pdf = new PDF();
+$pdf->AliasNbPages();
+$pdf->AddPage();
+$pdf->SetFont('Arial','B',12);
+if($selected_branch_id){
+    $branch = BranchData::getById($selected_branch_id);
+    $pdf->Cell(0,10,'INVENTARIO DE PRODUCTOS - ' . ($branch ? $branch->name : ''),0,1,'C');
+} else {
+    $pdf->Cell(0,10,'INVENTARIO DE PRODUCTOS (TODAS LAS SUCURSALES)',0,1,'C');
+}
+$pdf->Ln(5);
+
+$pdf->SetFont('Arial','B',10);
+$pdf->SetFillColor(232,232,232);
+$pdf->Cell(30,10,'Codigo',1,0,'C',1);
+$pdf->Cell(80,10,'Nombre',1,0,'C',1);
+$pdf->Cell(50,10,'Disponible',1,1,'C',1);
+
+$pdf->SetFont('Arial','',10);
+
+foreach($products as $product){
+    $q = OperationData::getQYesF($product->id, $selected_branch_id);
+    $pdf->Cell(30,10,$product->id,1,0,'C');
+    $pdf->Cell(80,10,mb_convert_encoding($product->name, "ISO-8859-1", "UTF-8"),1,0,'L');
+    $pdf->Cell(50,10,$q,1,1,'C');
+}
+
+$pdf->Output();
+?>
